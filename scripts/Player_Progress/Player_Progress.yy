@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"Player_Progress",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"Player_Progress",
+  "parent":{
+    "name":"Progress_Files",
+    "path":"folders/Progress_Files.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
