@@ -1,11 +1,19 @@
 {
   "$GMSprite":"v2",
   "%Name":"spr_Enemy",
+<<<<<<< HEAD
   "bboxMode":0,
   "bbox_bottom":119,
   "bbox_left":14,
   "bbox_right":116,
   "bbox_top":4,
+=======
+  "bboxMode":2,
+  "bbox_bottom":102,
+  "bbox_left":1,
+  "bbox_right":96,
+  "bbox_top":1,
+>>>>>>> 3621ba66c3487df852355d8d7d483afdf5ef8ff8
   "collisionKind":1,
   "collisionTolerance":0,
   "DynamicTexturePage":false,
@@ -19,7 +27,7 @@
   ],
   "gridX":0,
   "gridY":0,
-  "height":120,
+  "height":102,
   "HTile":false,
   "layers":[
     {"$GMImageLayer":"","%Name":"0460b6bc-f6de-492f-85a3-ede3f1f29d04","blendMode":0,"displayName":"default","isLocked":false,"name":"0460b6bc-f6de-492f-85a3-ede3f1f29d04","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
@@ -117,5 +125,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":120,
+  "width":97,
 }

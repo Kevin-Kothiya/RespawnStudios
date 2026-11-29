@@ -23,7 +23,11 @@
   ],
   "name":"spr_Bullet",
   "nineSlice":null,
+<<<<<<< HEAD
   "origin":9,
+=======
+  "origin":1,
+>>>>>>> 3621ba66c3487df852355d8d7d483afdf5ef8ff8
   "parent":{
     "name":"Sprites",
     "path":"folders/Sprites.yy",
@@ -75,8 +79,13 @@
     ],
     "visibleRange":null,
     "volume":1.0,
+<<<<<<< HEAD
     "xorigin":736,
     "yorigin":411,
+=======
+    "xorigin":25,
+    "yorigin":0,
+>>>>>>> 3621ba66c3487df852355d8d7d483afdf5ef8ff8
   },
   "swatchColours":null,
   "swfPrecision":0.5,
