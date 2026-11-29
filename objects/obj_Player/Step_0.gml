@@ -1,5 +1,7 @@
 /// @description Player functions
-
+// Death check. This is first so it runs even when later code exits early.
+player_death();
+if (player_health <= 0) exit;
 
 /// Stop player controls after tutorial completion
 
@@ -61,3 +63,4 @@ if (!grounded_after_move)
         image_index = 5; // Falling
     }
 }
+

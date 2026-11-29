@@ -43,8 +43,41 @@ fuse -= 1;
 if (fuse <= 0) {
     // Spawn the explosion animation where the grenade is
     instance_create_layer(x, y, "Visible_Instances", obj_Grenade_Explosion);
+	audio_play_sound(snd_explosion, 10, false);
 
-    // TODO: damage nearby enemies here
+    // ----- EXPLOSION DAMAGE -----
+    // Copy the settings into local variables: the grenade's own variables
+    // can't be read inside the 'with' blocks below.
+    var _gx  = x;
+    var _gy  = y;
+    var _rad = blast_radius;
+    var _max = blast_damage_max;
+    var _min = blast_damage_min;
+
+    // Hurt the player if they are inside the blast
+    with (obj_Player) {
+        // Closest point on the player's collision box to the grenade
+        var _px   = clamp(_gx, bbox_left, bbox_right);
+        var _py   = clamp(_gy, bbox_top,  bbox_bottom);
+        var _dist = point_distance(_gx, _gy, _px, _py);
+
+        if (_dist <= _rad) {
+            // Full damage at the centre, less toward the edge
+            var _dmg = ceil(lerp(_max, _min, _dist / _rad));
+            player_health = max(0, player_health - _dmg);
+        }
+    }
+
+    // Hurt every enemy inside the blast (par_Enemy covers all enemy types)
+    with (par_Enemy) {
+        var _ex    = clamp(_gx, bbox_left, bbox_right);
+        var _ey    = clamp(_gy, bbox_top,  bbox_bottom);
+        var _edist = point_distance(_gx, _gy, _ex, _ey);
+
+        if (_edist <= _rad) {
+            take_damage(ceil(lerp(_max, _min, _edist / _rad)));
+        }
+    }
 
     instance_destroy();
 }

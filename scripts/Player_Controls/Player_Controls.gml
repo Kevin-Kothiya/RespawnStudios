@@ -108,7 +108,7 @@ function Special_Mechanic_Controls(){
 		Write_Text(100, 100, "First you need to get closer to the wall on your Left");
 		Count_Down_Timer();
 	} else if (global.line == 2){
-		Write_Text(100, 100, "Then Press A and W at the Same Time");
+		Write_Text(100, 100, "Then Press A and W at the Same Time\nOnce you touch the wall press W again.");
 		Count_Down_Timer();
 	} else if (global.line == 3){
 		Write_Text(100, 100, "If it worked then Congratulations, you have Finished the Tutorial!");
@@ -138,18 +138,53 @@ function Reset_Timer(){
 }
 
 function Write_Text(_x, _y, _text){
-	// String dimensions
-	var pad = 16;
-	draw_set_font(fnt_menu);
-	var h = string_height(_text);
-	var w = string_width(_text);
+	// Same look as the dialogue box
+	var pad = 20;
+	var text_scale = 0.6;      // same text size as dialogue
+	var title_scale = 0.75;    // same size as the speaker name
+	var gap = 10;              // space between the title and the text
+	var max_w = display_get_gui_width() - _x * 2 - pad * 2;
 
-	// background
-	draw_set_color(c_gray);
-	draw_roundrect(_x - pad, _y - pad, _x + w + pad, _y + h + pad, false);
-
-	// For text
 	draw_set_font(fnt_menu);
+	draw_set_halign(fa_left);
+	draw_set_valign(fa_top);
+
+	// Measure the text so the box fits it
+	var title = "TUTORIAL";
+	var title_w = string_width(title) * title_scale;
+	var title_h = string_height(title) * title_scale;
+	var w = string_width_ext(_text, -1, max_w / text_scale) * text_scale;
+	var h = string_height_ext(_text, -1, max_w / text_scale) * text_scale;
+
+	var x1 = _x - pad;
+	var y1 = _y - pad;
+	var x2 = _x + max(w, title_w) + pad;
+	var y2 = _y + title_h + gap + h + pad;
+
+	// Dark background
+	draw_set_alpha(0.95);
+	draw_set_color(make_color_rgb(12, 28, 45));
+	draw_rectangle(x1, y1, x2, y2, false);
+
+	// Cyan border
+	draw_set_alpha(1);
+	draw_set_color(make_color_rgb(65, 210, 225));
+	draw_rectangle(x1, y1, x2, y2, true);
+
+	// Gold title
+	draw_set_color(make_color_rgb(255, 205, 90));
+	draw_text_transformed(_x, _y, title, title_scale, title_scale, 0);
+
+	// White text (wraps automatically if a line is too long)
 	draw_set_color(c_white);
-	draw_text(_x, _y, _text);
+	draw_text_ext_transformed(
+		_x, _y + title_h + gap,
+		_text,
+		-1, max_w / text_scale,
+		text_scale, text_scale, 0
+	);
+
+	// Reset drawing settings
+	draw_set_color(c_white);
+	draw_set_alpha(1);
 }

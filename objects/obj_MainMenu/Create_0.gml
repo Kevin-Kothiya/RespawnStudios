@@ -2,6 +2,8 @@
 
 // Initialize the pause system
 global.game_paused = false;
+// Main menu music
+play_music(snd_menu_music);
 
 
 // Button names

@@ -66,6 +66,8 @@ if (menu_panel == 0) {
 
     // Button actions
     if (activate && selected >= 0) {
+		
+		play_click();
 
         switch (selected) {
 
@@ -74,8 +76,11 @@ if (menu_panel == 0) {
                 break;
 
             case 1: // CONTINUE
-                menu_panel = 3;
-                break;
+                // Load the saved game, or show "No saved game" if there isn't one
+                if (!load_progress()) {
+                    menu_panel = 3;
+                }
+                break;;
 
             case 2: // OPTIONS
                 menu_panel = 1;

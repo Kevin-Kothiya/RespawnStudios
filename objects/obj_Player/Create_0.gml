@@ -99,3 +99,23 @@ if (variable_global_exists("vos_spawn_pending") && global.vos_spawn_pending)
     y = global.vos_spawn_y;
     global.vos_spawn_pending = false;
 }
+
+// ----------------------------------------------------------
+// Save / restart support
+// ----------------------------------------------------------
+
+// Remember where this level began (after any spawn override above),
+// so the Death Screen can restart the level from the beginning.
+global.level_start_room = room;
+global.level_start_x = x;
+global.level_start_y = y;
+
+// Apply the health from a loaded save (set by load_progress)
+if (global.load_pending)
+{
+    player_health = global.load_health;
+    global.load_pending = false;
+}
+
+// In-game music (keeps playing if it's already on)
+play_music(snd_game_music, 0.6);

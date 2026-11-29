@@ -45,6 +45,7 @@ if (instance_exists(obj_Player)) {
             b.direction   = aim_dir;
             b.image_angle = aim_dir;
             b.speed       = bullet_speed;
+			play_laser(0.35);
 
             fire_timer = fire_rate;
 			}

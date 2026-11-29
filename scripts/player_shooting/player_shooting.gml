@@ -33,6 +33,7 @@ function player_shooting(){
         bullet.direction   = aim_dir;
         bullet.image_angle = aim_dir;
         bullet.speed       = 10;
+		play_laser();
     }
 }
 

@@ -16,6 +16,7 @@ if (keyboard_check_pressed(vk_escape)
 {
     global.game_paused = !global.game_paused;
     pause_selected = 0;
+	play_click();
 }
 
 if (global.game_paused)
@@ -72,13 +73,26 @@ if (global.game_paused)
 
     if (chosen != -1)
     {
-        switch (chosen)
+		play_click();
+		switch (chosen)
         {
             case 0: // RESUME
                 global.game_paused = false;
                 break;
 
-            case 1: // MAIN MENU
+            case 1: // SAVE GAME
+                if (save_progress(pause_player_health))
+                {
+                    save_msg = "GAME SAVED";
+                }
+                else
+                {
+                    save_msg = "COULD NOT SAVE";
+                }
+                save_msg_timer = 120;
+                break;
+
+            case 2: // MAIN MENU
                 global.game_paused = false;
                 if (pause_world_frozen)
                 {
@@ -88,7 +102,7 @@ if (global.game_paused)
                 room_goto(Main_Menu);
                 exit;
 
-            case 2: // QUIT GAME
+            case 3: // QUIT GAME
                 game_end();
                 exit;
         }
@@ -98,11 +112,23 @@ if (global.game_paused)
 last_mouse_x = mx;
 last_mouse_y = my;
 
+// "GAME SAVED" message countdown
+if (save_msg_timer > 0)
+{
+    save_msg_timer--;
+}
+
 // ==========================================================
 // CENTRALIZED PAUSE: freeze/unfreeze gameplay instances ONCE.
 // ==========================================================
 if (global.game_paused && !pause_world_frozen)
 {
+	// Remember the player's health: deactivated instances can't be read,
+    // and the SAVE GAME button needs it.
+    if (instance_exists(obj_Player))
+    {
+        pause_player_health = obj_Player.player_health;
+    }
     // Capture the LAST fully rendered gameplay frame BEFORE freezing.
     // This surface is drawn by Draw GUI while gameplay is deactivated.
     if (surface_exists(application_surface))
