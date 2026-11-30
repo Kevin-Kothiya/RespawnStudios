@@ -88,6 +88,16 @@ if (fuse <= 0) {
             take_damage(ceil(lerp(_max, _min, _sdist / _rad)));
         }
     }
+	
+	    // Hurt the turret if it is inside the blast
+    with (obj_Turret_Gun_2) {
+        var _tx    = clamp(_gx, bbox_left, bbox_right);
+        var _ty    = clamp(_gy, bbox_top,  bbox_bottom);
+        var _tdist = point_distance(_gx, _gy, _tx, _ty);
+        if (_tdist <= _rad) {
+            take_damage(ceil(lerp(_max, _min, _tdist / _rad)));
+        }
+    }
 
     instance_destroy();
 }

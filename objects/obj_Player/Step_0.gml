@@ -9,6 +9,7 @@ if (instance_exists(obj_ObjectiveManager))
 {
     if (obj_ObjectiveManager.objective_id == "complete")
     {
+		stop_footsteps();
         exit;
     }
 }
@@ -16,6 +17,7 @@ if (instance_exists(obj_ObjectiveManager))
 
 
 player_movement();
+player_footsteps();
 player_wall_jump();
 player_coin_collection();
 player_shooting();

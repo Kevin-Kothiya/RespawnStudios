@@ -147,6 +147,7 @@ if (global.game_paused && !pause_world_frozen)
 
     // Freeze player, enemies, bullets, gravity, alarms, etc.
     // 'true' keeps this pause controller active.
+	stop_footsteps();
     instance_deactivate_all(true);
 
     // Keep F11 working while the rest of the room is paused.

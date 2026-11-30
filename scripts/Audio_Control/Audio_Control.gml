@@ -4,6 +4,7 @@
 // ==========================================================
 
 global.music_instance = -1;   // the music that is currently playing
+global.footstep_instance = -1;   // the footstep sound that is currently playing
 global.music_asset    = -1;   // which track it is
 
 
@@ -52,4 +53,42 @@ function play_laser(_volume = 1)
     var _snd = audio_play_sound(snd_laser, 10, false);
     audio_sound_gain(_snd, _volume, 0);
     audio_sound_pitch(_snd, random_range(0.95, 1.05));   // slight variety
+}
+
+/// Call every step from obj_Player. Loops snd_walking while the player is
+/// walking on the ground, at double speed while sprinting.
+function player_footsteps()
+{
+    var _on_ground = place_meeting(x, y + 1, obj_Platform)
+                  || place_meeting(x, y + 1, par_Enemy);
+
+    // Moved sideways this step (so pushing into a wall stays silent)
+    var _walking = _on_ground && !is_crouching && (x != xprevious);
+
+    if (_walking)
+    {
+        if (global.footstep_instance == -1
+            || !audio_is_playing(global.footstep_instance))
+        {
+            global.footstep_instance = audio_play_sound(snd_walking, 5, true);
+        }
+
+        // Pitch 2 plays the sound twice as fast
+        audio_sound_pitch(global.footstep_instance, is_sprinting ? 2 : 1);
+    }
+    else
+    {
+        stop_footsteps();
+    }
+}
+
+
+/// Stops the footsteps.
+function stop_footsteps()
+{
+    if (global.footstep_instance != -1)
+    {
+        audio_stop_sound(global.footstep_instance);
+        global.footstep_instance = -1;
+    }
 }

@@ -5,9 +5,12 @@ global.done = false;
 global.pressed_w = false;
 global.pressed_a = false;
 global.pressed_d = false;
+global.pressed_s = false;
+global.pressed_shift = false;
 global.clicked_mouse = false;
 global.pressed_g = false;
 global.line = 0;
+global.skip_hold = 0;   // how long F has been held (in steps)
 global.timer = 5 * game_get_speed(gamespeed_fps);
 
 
@@ -43,8 +46,8 @@ function WASD_Controls(){
 	}
 	// Telling the player to press w to jump
 	else if (global.pressed_w == false){
-		Write_Text(100, 300, "Press W to Jump");
-		var check_key = keyboard_check_pressed(ord("W"));
+		Write_Text(100, 300, "Press W or Space Bar to Jump");
+		var check_key = keyboard_check_pressed(ord("W")) || keyboard_check_pressed(vk_space);
 		if (check_key){
 			global.pressed_w = true;
 		}
@@ -65,7 +68,21 @@ function WASD_Controls(){
 			global.pressed_d = true;
 		}
 	}
-	else if (global.pressed_d == true) {
+	else if (global.pressed_s == false){
+		Write_Text(100, 300, "Press S or Ctrl to Crouch");
+		var check_key = keyboard_check_pressed(ord("S")) || keyboard_check_pressed(vk_control);
+		if (check_key){
+			global.pressed_s = true;
+		}
+	}
+	else if (global.pressed_shift == false){
+		Write_Text(100, 300, "Hold Shift to Sprint");
+		var check_key = keyboard_check_pressed(vk_shift);
+		if (check_key){
+			global.pressed_shift = true;
+		}
+	}
+	else if (global.pressed_shift == true) {
 		global.move_to_projectiles = true;
 	}
 
@@ -187,4 +204,99 @@ function Write_Text(_x, _y, _text){
 	// Reset drawing settings
 	draw_set_color(c_white);
 	draw_set_alpha(1);
+}
+
+/// Hold F to skip the tutorial. Drawn to the left of the gear icon.
+function Skip_Tutorial_Prompt()
+{
+	// Hide it once the tutorial is finished
+	if (obj_Player.tutorial) return;
+	if (instance_exists(obj_ObjectiveManager)
+	    && obj_ObjectiveManager.objective_id == "complete") return;
+
+	var skip_time = 2 * game_get_speed(gamespeed_fps);   // seconds to hold F
+
+	// Hold F to fill the bar, let go to reset it
+	if (keyboard_check(ord("F")))
+	{
+		global.skip_hold = min(global.skip_hold + 1, skip_time);
+	}
+	else
+	{
+		global.skip_hold = 0;
+	}
+
+	// ----- Layout -----
+	var gw = display_get_gui_width();
+	var pad = 14;
+	var text_scale = 0.6;
+	var message = "Hold F to Skip the Tutorial";
+
+	draw_set_font(fnt_menu);
+	draw_set_halign(fa_left);
+	draw_set_valign(fa_top);
+
+	var text_w = string_width(message) * text_scale;
+	var text_h = string_height(message) * text_scale;
+	var bar_h = 10;
+	var gap = 8;
+
+	var box_w = text_w + pad * 2;
+	var box_h = pad + text_h + gap + bar_h + pad;
+
+	// The gear icon sits at (gw - 55, 55) with a radius of about 30
+	var x2 = gw - 55 - 30 - 20;
+	var x1 = x2 - box_w;
+	var y1 = 55 - box_h / 2;
+	var y2 = y1 + box_h;
+
+	// Dark background
+	draw_set_alpha(0.95);
+	draw_set_color(make_color_rgb(12, 28, 45));
+	draw_rectangle(x1, y1, x2, y2, false);
+
+	// Cyan border
+	draw_set_alpha(1);
+	draw_set_color(make_color_rgb(65, 210, 225));
+	draw_rectangle(x1, y1, x2, y2, true);
+
+	// White text
+	draw_set_color(c_white);
+	draw_text_transformed(x1 + pad, y1 + pad, message, text_scale, text_scale, 0);
+
+	// Loading bar under the text (only while F is held)
+	if (global.skip_hold > 0)
+	{
+		var bx1 = x1 + pad;
+		var bx2 = x2 - pad;
+		var by1 = y1 + pad + text_h + gap;
+		var by2 = by1 + bar_h;
+		var fill_amount = global.skip_hold / skip_time;
+
+		// Empty track
+		draw_set_color(make_color_rgb(30, 60, 80));
+		draw_rectangle(bx1, by1, bx2, by2, false);
+
+		// Gold fill
+		draw_set_color(make_color_rgb(255, 205, 90));
+		draw_rectangle(bx1, by1, bx1 + (bx2 - bx1) * fill_amount, by2, false);
+
+		// Cyan outline
+		draw_set_color(make_color_rgb(65, 210, 225));
+		draw_rectangle(bx1, by1, bx2, by2, true);
+	}
+
+	// Reset drawing settings
+	draw_set_color(c_white);
+	draw_set_alpha(1);
+
+	// Bar is full: skip to the next room (same place the tutorial exit goes)
+	if (global.skip_hold >= skip_time)
+	{
+		global.skip_hold = 0;
+		global.vos_spawn_pending = true;
+		global.vos_spawn_x = 95;
+		global.vos_spawn_y = 400;
+		room_goto(Test_Room);
+	}
 }

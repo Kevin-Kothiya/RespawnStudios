@@ -123,4 +123,5 @@ if (!is_paused && !is_talking && instance_exists(interact_target))
 if (room == Tutorial_Level)
 {
     Show_Controls();
+	Skip_Tutorial_Prompt();
 }
