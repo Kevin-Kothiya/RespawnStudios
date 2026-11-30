@@ -21,8 +21,12 @@ player_coin_collection();
 player_shooting();
 player_grenade();
 player_climb();
+<<<<<<< HEAD
+//player_damage();
+=======
 player_damage();
 player_melee();
+>>>>>>> 3621ba66c3487df852355d8d7d483afdf5ef8ff8
 
 // JUMP ANIMATION
 

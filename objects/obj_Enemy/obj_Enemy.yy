@@ -9,10 +9,14 @@
     "name":"Objects",
     "path":"folders/Objects.yy",
   },
+<<<<<<< HEAD
+  "parentObjectId":null,
+=======
   "parentObjectId":{
     "name":"par_Enemy",
     "path":"objects/par_Enemy/par_Enemy.yy",
   },
+>>>>>>> 3621ba66c3487df852355d8d7d483afdf5ef8ff8
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,

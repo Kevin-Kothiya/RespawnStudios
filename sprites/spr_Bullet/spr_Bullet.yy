@@ -1,11 +1,11 @@
 {
   "$GMSprite":"v2",
   "%Name":"spr_Bullet",
-  "bboxMode":2,
-  "bbox_bottom":16,
+  "bboxMode":0,
+  "bbox_bottom":87,
   "bbox_left":0,
-  "bbox_right":49,
-  "bbox_top":4,
+  "bbox_right":229,
+  "bbox_top":1,
   "collisionKind":1,
   "collisionTolerance":0,
   "DynamicTexturePage":false,
@@ -16,14 +16,18 @@
   ],
   "gridX":0,
   "gridY":0,
-  "height":22,
+  "height":100,
   "HTile":false,
   "layers":[
     {"$GMImageLayer":"","%Name":"0190ee5e-5aa4-4a74-bb9e-d3b3d2e0a54d","blendMode":0,"displayName":"default","isLocked":false,"name":"0190ee5e-5aa4-4a74-bb9e-d3b3d2e0a54d","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"spr_Bullet",
   "nineSlice":null,
+<<<<<<< HEAD
+  "origin":9,
+=======
   "origin":1,
+>>>>>>> 3621ba66c3487df852355d8d7d483afdf5ef8ff8
   "parent":{
     "name":"Sprites",
     "path":"folders/Sprites.yy",
@@ -75,8 +79,13 @@
     ],
     "visibleRange":null,
     "volume":1.0,
+<<<<<<< HEAD
+    "xorigin":736,
+    "yorigin":411,
+=======
     "xorigin":25,
     "yorigin":0,
+>>>>>>> 3621ba66c3487df852355d8d7d483afdf5ef8ff8
   },
   "swatchColours":null,
   "swfPrecision":0.5,
@@ -86,5 +95,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":50,
+  "width":230,
 }

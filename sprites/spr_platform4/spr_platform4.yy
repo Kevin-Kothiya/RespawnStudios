@@ -1,11 +1,19 @@
 {
   "$GMSprite":"v2",
   "%Name":"spr_platform4",
+<<<<<<< HEAD
+  "bboxMode":0,
+  "bbox_bottom":69,
+  "bbox_left":0,
+  "bbox_right":155,
+  "bbox_top":0,
+=======
   "bboxMode":2,
   "bbox_bottom":59,
   "bbox_left":0,
   "bbox_right":153,
   "bbox_top":-1,
+>>>>>>> 3621ba66c3487df852355d8d7d483afdf5ef8ff8
   "collisionKind":1,
   "collisionTolerance":0,
   "DynamicTexturePage":false,

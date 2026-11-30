@@ -2,10 +2,17 @@
   "$GMSprite":"v2",
   "%Name":"spr_Player",
   "bboxMode":0,
+<<<<<<< HEAD
+  "bbox_bottom":349,
+  "bbox_left":2,
+  "bbox_right":249,
+  "bbox_top":87,
+=======
   "bbox_bottom":199,
   "bbox_left":0,
   "bbox_right":180,
   "bbox_top":1,
+>>>>>>> 3621ba66c3487df852355d8d7d483afdf5ef8ff8
   "collisionKind":1,
   "collisionTolerance":0,
   "DynamicTexturePage":false,
@@ -29,6 +36,10 @@
     {"$GMImageLayer":"","%Name":"20af7efa-7994-4390-ba3c-14ab76fdd9db","blendMode":0,"displayName":"default","isLocked":false,"name":"20af7efa-7994-4390-ba3c-14ab76fdd9db","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"spr_Player",
+<<<<<<< HEAD
+  "nineSlice":null,
+  "origin":9,
+=======
   "nineSlice":{
     "$GMNineSliceData":"",
     "bottom":0,
@@ -50,6 +61,7 @@
     "top":0,
   },
   "origin":4,
+>>>>>>> 3621ba66c3487df852355d8d7d483afdf5ef8ff8
   "parent":{
     "name":"Sprites",
     "path":"folders/Sprites.yy",
@@ -122,8 +134,13 @@
     ],
     "visibleRange":null,
     "volume":1.0,
+<<<<<<< HEAD
+    "xorigin":147,
+    "yorigin":203,
+=======
     "xorigin":90,
     "yorigin":100,
+>>>>>>> 3621ba66c3487df852355d8d7d483afdf5ef8ff8
   },
   "swatchColours":null,
   "swfPrecision":0.5,
