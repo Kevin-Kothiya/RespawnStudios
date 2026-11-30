@@ -42,7 +42,7 @@ image_angle -= h_speed * 2;
 fuse -= 1;
 if (fuse <= 0) {
     // Spawn the explosion animation where the grenade is
-    instance_create_layer(x, y, "Visible_Instances", obj_Grenade_Explosion);
+    instance_create_layer(x, y, layer, obj_Grenade_Explosion);
 	audio_play_sound(snd_explosion, 10, false);
 
     // ----- EXPLOSION DAMAGE -----
@@ -76,6 +76,16 @@ if (fuse <= 0) {
 
         if (_edist <= _rad) {
             take_damage(ceil(lerp(_max, _min, _edist / _rad)));
+        }
+    }
+
+    // Shield troopers use a separate parent in AL's project.
+    with (par_ShieldTrooper) {
+        var _sx = clamp(_gx, bbox_left, bbox_right);
+        var _sy = clamp(_gy, bbox_top, bbox_bottom);
+        var _sdist = point_distance(_gx, _gy, _sx, _sy);
+        if (_sdist <= _rad) {
+            take_damage(ceil(lerp(_max, _min, _sdist / _rad)));
         }
     }
 

@@ -44,3 +44,15 @@ last_mouse_y = -100000;
 // 2 = Credits
 // 3 = Continue placeholder
 menu_panel = 0;
+
+// Level selection
+// 0 = Tutorial level
+// 1 = Combat testing room
+level_selected = 0;
+
+level_names = [
+    "TUTORIAL LEVEL",
+    "COMBAT TEST FACILITY"
+];
+
+level_count = array_length(level_names);

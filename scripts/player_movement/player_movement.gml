@@ -294,14 +294,14 @@ function player_climb()
 }
 
 
-// Pierre's wall jump, adapted to the current platform collision family.
+// Wall jump adapted to the current platform collision family.
 function player_wall_jump()
 {
     if (wall_jump) return;
     if (place_meeting(x, y + 1, obj_Platform)) return; // normal jump when grounded
 
-    var touching_left  = place_meeting(x - 2, y, obj_Wall4);
-    var touching_right = place_meeting(x + 2, y, obj_Wall4);
+    var touching_left  = place_meeting(x - 2, y, obj_Platform);
+    var touching_right = place_meeting(x + 2, y, obj_Platform);
     var pressed_jump = keyboard_check_pressed(ord("W"))
                     || keyboard_check_pressed(vk_space)
                     || keyboard_check_pressed(vk_up);

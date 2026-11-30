@@ -41,6 +41,7 @@
     {"name":"inst_50619C2C","path":"rooms/Tutorial_Level/Tutorial_Level.yy",},
     {"name":"inst_45130B5B","path":"rooms/Tutorial_Level/Tutorial_Level.yy",},
     {"name":"inst_45D9FD71","path":"rooms/Tutorial_Level/Tutorial_Level.yy",},
+    {"name":"inst_13B3E1E8","path":"rooms/Tutorial_Level/Tutorial_Level.yy",},
   ],
   "isDnd":false,
   "layers":[
@@ -82,6 +83,7 @@
       ],"layers":[],"name":"Visible_Instances","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRInstanceLayer":"","%Name":"Background_Instances","depth":100,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[
         {"$GMRInstance":"v4","%Name":"inst_60B02D45","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_60B02D45","objectId":{"name":"obj_spr_backdrop_underground","path":"objects/obj_spr_backdrop_underground/obj_spr_backdrop_underground.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0666667,"scaleY":1.1333333,"x":0.0,"y":0.0,},
+        {"$GMRInstance":"v4","%Name":"inst_13B3E1E8","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_13B3E1E8","objectId":{"name":"obj_PauseMenu","path":"objects/obj_PauseMenu/obj_PauseMenu.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":1996.0,"y":29.0,},
       ],"layers":[],"name":"Background_Instances","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRBackgroundLayer":"","%Name":"Background","animationFPS":15.0,"animationSpeedType":0,"colour":4278190080,"depth":200,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"hspeed":0.0,"htiled":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Background","properties":[],"resourceType":"GMRBackgroundLayer","resourceVersion":"2.0","spriteId":null,"stretch":false,"userdefinedAnimFPS":false,"userdefinedDepth":false,"visible":true,"vspeed":0.0,"vtiled":false,"x":0,"y":0,},
   ],

@@ -1,19 +1,11 @@
 {
   "$GMSprite":"v2",
   "%Name":"spr_Enemy",
-<<<<<<< HEAD
-  "bboxMode":0,
-  "bbox_bottom":119,
-  "bbox_left":14,
-  "bbox_right":116,
-  "bbox_top":4,
-=======
   "bboxMode":2,
   "bbox_bottom":102,
   "bbox_left":1,
   "bbox_right":96,
   "bbox_top":1,
->>>>>>> 3621ba66c3487df852355d8d7d483afdf5ef8ff8
   "collisionKind":1,
   "collisionTolerance":0,
   "DynamicTexturePage":false,

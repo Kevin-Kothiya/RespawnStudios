@@ -72,15 +72,16 @@ if (menu_panel == 0) {
         switch (selected) {
 
             case 0: // START
-                room_goto(Tutorial_Level);
-                break;
+                menu_panel = 4;
+				level_selected = 0;
+				break;
 
             case 1: // CONTINUE
                 // Load the saved game, or show "No saved game" if there isn't one
                 if (!load_progress()) {
                     menu_panel = 3;
                 }
-                break;;
+                break;
 
             case 2: // OPTIONS
                 menu_panel = 1;
@@ -96,9 +97,79 @@ if (menu_panel == 0) {
         }
     }
 
+} else if (menu_panel == 4) {
+
+    // LEVEL SELECT
+
+    // Navigate with W/S or arrow keys
+    if (keyboard_check_pressed(vk_down) ||
+        keyboard_check_pressed(ord("S"))) {
+
+        level_selected = (level_selected + 1) mod level_count;
+    }
+
+    if (keyboard_check_pressed(vk_up) ||
+        keyboard_check_pressed(ord("W"))) {
+
+        level_selected =
+            (level_selected + level_count - 1) mod level_count;
+    }
+
+    // Mouse selection
+    var level_gap = 65;
+    var level_start_y = room_height * 0.48;
+
+    for (var i = 0; i < level_count; i++) {
+
+        var button_y = level_start_y + i * level_gap;
+
+        if (mouse_x >= room_width * 0.25 &&
+            mouse_x <= room_width * 0.75 &&
+            mouse_y >= button_y - 25 &&
+            mouse_y <= button_y + 25) {
+
+            level_selected = i;
+
+            if (mouse_check_button_pressed(mb_left)) {
+                play_click();
+                switch (level_selected) {
+                    case 0:
+                        room_goto(Tutorial_Level);
+                        break;
+
+                    case 1:
+                        room_goto(Mechanics_Test);
+                        break;
+                }
+            }
+        }
+    }
+
+    // Enter or Space to start selected level
+    if (keyboard_check_pressed(vk_enter) ||
+        keyboard_check_pressed(vk_space)) {
+        play_click();
+
+        switch (level_selected) {
+
+            case 0:
+                room_goto(Tutorial_Level);
+                break;
+
+            case 1:
+                room_goto(Mechanics_Test);
+                break;
+        }
+    }
+
+    // Escape returns to main menu
+    if (keyboard_check_pressed(vk_escape)) {
+        menu_panel = 0;
+    }
+
 } else {
 
-    // Temporary Options screen
+    // Existing Options screen
     if (menu_panel == 1 &&
         keyboard_check_pressed(ord("F"))) {
 
