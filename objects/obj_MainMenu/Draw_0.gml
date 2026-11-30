@@ -102,10 +102,65 @@ if (menu_panel != 0) {
             draw_text(menu_x, room_height * 0.52,
                       "No saved game available yet");
             break;
-    }
+			
+		case 4:
 
-    draw_text(menu_x, room_height * 0.61,
-              "Esc / Enter / Click to return");
+		    draw_text(
+		        menu_x,
+		        room_height * 0.39,
+		        "SELECT LEVEL"
+		    );
+
+		    var level_gap = 65;
+		    var level_start_y = room_height * 0.48;
+
+		    for (var i = 0; i < level_count; i++) {
+
+		        var button_y = level_start_y + i * level_gap;
+
+		        // Highlight selected level
+		        if (i == level_selected) {
+
+		            draw_set_color(make_color_rgb(61, 221, 241));
+
+		            draw_rectangle(
+		                room_width * 0.25,
+		                button_y - 25,
+		                room_width * 0.75,
+		                button_y + 25,
+		                true
+		            );
+
+		            draw_set_color(make_color_rgb(61, 221, 241));
+
+		        } else {
+		            draw_set_color(c_white);
+		        }
+
+		        draw_text(
+		            menu_x,
+		            button_y,
+		            level_names[i]
+		        );
+		    }
+
+		    draw_set_color(c_white);
+
+		    break;
+    }
+	if (menu_panel == 4) {
+	    draw_text(
+	        menu_x,
+	        room_height * 0.78,
+	        "W/S or Arrows: Select | Enter: Play | Esc: Back"
+	    );
+	} else {
+	    draw_text(
+	        menu_x,
+	        room_height * 0.78,
+	        "Esc / Enter / Click to return"
+	    );
+	}
 }
 
 // Reset drawing settings

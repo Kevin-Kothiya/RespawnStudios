@@ -61,7 +61,7 @@ if (global.game_paused)
     var x1 = cx - 260;
     var y1 = cy - 195;
     var x2 = cx + 260;
-    var y2 = cy + 245;
+    var y2 = cy + 335;
 
     draw_set_color(panel);
     draw_rectangle(x1, y1, x2, y2, false);
@@ -94,8 +94,15 @@ if (global.game_paused)
         draw_text(cx, (by1 + by2) * 0.5, pause_labels[i]);
     }
 
+    // Save confirmation
+    if (save_msg_timer > 0)
+    {
+        draw_set_color(gold);
+        draw_text(cx, cy + 278, save_msg);
+    }
+
     draw_set_color(muted);
-    draw_text(cx, cy + 212, "F11 - FULLSCREEN");
+    draw_text(cx, cy + 308, "F11 - FULLSCREEN");
 }
 
 // Restore draw settings for other GUI objects.

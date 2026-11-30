@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"Audio_Control",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"Audio_Control",
+  "parent":{
+    "name":"Audio_Scripts",
+    "path":"folders/Scripts/Audio_Scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

@@ -34,8 +34,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"spr_Bullet",
-    "path":"sprites/spr_Bullet/spr_Bullet.yy",
+    "name":"spr_Bullet_Enemy",
+    "path":"sprites/spr_Bullet_Enemy/spr_Bullet_Enemy.yy",
   },
   "spriteMaskId":null,
   "visible":true,

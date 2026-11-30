@@ -149,6 +149,7 @@ function enemy_shoot(cx, cy, px, py){
     b.direction   = aim;
     b.image_angle = aim;
     b.speed       = bullet_speed;
+	play_laser(0.35);
 }
 
 /// Returns true if a jump in direction d can land on a platform.

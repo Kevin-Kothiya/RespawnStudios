@@ -294,7 +294,7 @@ function player_climb()
 }
 
 
-// Pierre's wall jump, adapted to the current platform collision family.
+// Wall jump adapted to the current platform collision family.
 function player_wall_jump()
 {
     if (wall_jump) return;

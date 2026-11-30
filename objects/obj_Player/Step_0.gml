@@ -1,5 +1,7 @@
 /// @description Player functions
-
+// Death check. This is first so it runs even when later code exits early.
+player_death();
+if (player_health <= 0) exit;
 
 /// Stop player controls after tutorial completion
 
@@ -7,6 +9,7 @@ if (instance_exists(obj_ObjectiveManager))
 {
     if (obj_ObjectiveManager.objective_id == "complete")
     {
+		stop_footsteps();
         exit;
     }
 }
@@ -14,17 +17,14 @@ if (instance_exists(obj_ObjectiveManager))
 
 
 player_movement();
+player_footsteps();
 player_wall_jump();
 player_coin_collection();
 player_shooting();
 player_grenade();
 player_climb();
-<<<<<<< HEAD
-//player_damage();
-=======
 player_damage();
 player_melee();
->>>>>>> 3621ba66c3487df852355d8d7d483afdf5ef8ff8
 
 // JUMP ANIMATION
 
@@ -65,3 +65,4 @@ if (!grounded_after_move)
         image_index = 5; // Falling
     }
 }
+
