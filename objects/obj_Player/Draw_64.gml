@@ -122,6 +122,6 @@ if (!is_paused && !is_talking && instance_exists(interact_target))
 // Pierre's tutorial instructions, rendered in GUI coordinates.
 if (room == Tutorial_Level)
 {
-    Show_Controls();
+    // Training instructions are now delivered by Recon.
 	Skip_Tutorial_Prompt();
 }

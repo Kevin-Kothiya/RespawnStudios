@@ -4,12 +4,12 @@
 global.game_paused = false;
 
 // Pause menu labels and selection.
-pause_labels = ["RESUME", "SAVE GAME", "MAIN MENU", "QUIT GAME"];
+pause_labels = ["RESUME", "SAVE GAME", "OPTIONS", "INVENTORY", "CONTROLS", "RESTART LEVEL", "MAIN MENU", "QUIT GAME"];
 pause_selected = 0;
 
 // Button layout (GUI pixels).
-pause_btn_w = 350;
-pause_btn_h = 58;
+pause_btn_w = 300;
+pause_btn_h = 38;
 pause_btn_gap = 18;
 
 // Mouse navigation.
@@ -29,3 +29,14 @@ pause_blur_amount = 2.5; // Used by the optional shader version.
 pause_player_health = -1;
 save_msg = "";
 save_msg_timer = 0;
+
+ audio_selected=0; audio_drag=-1;
+audio_panel=false;
+
+inventory_panel = false;
+pause_stats = [];
+
+inventory_direct = false;
+inv_hp = 0; inv_gears = 0;
+
+controls_panel = false;

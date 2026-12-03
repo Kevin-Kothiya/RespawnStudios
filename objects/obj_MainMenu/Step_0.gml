@@ -84,7 +84,7 @@ if (menu_panel == 0) {
                 break;
 
             case 2: // OPTIONS
-                menu_panel = 1;
+                menu_panel = 1; audio_selected=0; audio_drag=-1;
                 break;
 
             case 3: // CREDITS
@@ -134,7 +134,7 @@ if (menu_panel == 0) {
                 play_click();
                 switch (level_selected) {
                     case 0:
-                        room_goto(Tutorial_Level);
+                        room_goto(rm_IntroCutScene);
                         break;
 
                     case 1:
@@ -153,7 +153,7 @@ if (menu_panel == 0) {
         switch (level_selected) {
 
             case 0:
-                room_goto(Tutorial_Level);
+                room_goto(rm_IntroCutScene);
                 break;
 
             case 1:
@@ -167,6 +167,9 @@ if (menu_panel == 0) {
         menu_panel = 0;
     }
 
+} else if (menu_panel == 1) {
+    if (keyboard_check_pressed(ord("F"))) window_set_fullscreen(!window_get_fullscreen());
+    if (audio_ui_step(room_width,room_height,mouse_x,mouse_y)) { menu_panel=0; play_click(); }
 } else {
 
     // Existing Options screen

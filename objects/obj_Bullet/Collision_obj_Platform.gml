@@ -1,4 +1,6 @@
 if (global.game_paused) exit;
-
-// Automatically destroys bullet when it leaves the screen
+if (other.object_index == obj_BreakableCrate) {
+    var _damage = bullet_damage;
+    with (other) take_damage(_damage);
+}
 instance_destroy();

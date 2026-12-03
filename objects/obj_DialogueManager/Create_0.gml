@@ -3,6 +3,7 @@
 
 // Dialogue state
 dialogue_visible = false;
+dialogue_source = noone;
 dialogue_speaker = "";
 dialogue_lines = [];
 dialogue_line_index = 0;
@@ -15,8 +16,9 @@ dialogue_just_opened = false;
 global.dialogue_active = false;
 
 // Start a conversation
-start_dialogue = function(_speaker, _lines)
+start_dialogue = function(_speaker, _lines, _source = noone)
 {
+    dialogue_source = _source;
     dialogue_speaker = _speaker;
     dialogue_lines = _lines;
     dialogue_line_index = 0;

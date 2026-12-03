@@ -11,6 +11,21 @@ if (variable_global_exists("game_paused"))
     if (global.game_paused) exit;
 }
 
+// Walking away cancels the conversation without completing Radar objectives.
+if (dialogue_source != noone) {
+    var p = instance_find(obj_Player,0);
+    if (!instance_exists(dialogue_source) || p == noone || point_distance(p.x,p.y,dialogue_source.x,dialogue_source.y) > p.interact_distance + 40) {
+        dialogue_visible = false;
+        global.dialogue_active = false;
+        global.dialogue_just_closed = true;
+        dialogue_source = noone;
+        if (instance_exists(obj_ObjectiveManager)) with (obj_ObjectiveManager) {
+            waiting_for_radar_dialogue = false;
+            radar_dialogue_seen_open = false;
+        }
+        exit;
+    }
+}
 // Ignore the same key press that opened dialogue
 if (dialogue_just_opened)
 {

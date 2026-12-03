@@ -64,7 +64,7 @@ image_yscale = player_scale;
 // MELEE COMBAT SETTINGS
 
 melee_damage = 25;
-melee_range = 45;
+melee_range = 65;
 
 melee_cooldown = 0;
 melee_cooldown_max = 18;
@@ -119,3 +119,64 @@ if (global.load_pending)
 
 // In-game music (keeps playing if it's already on)
 play_music(snd_game_music, 0.6);
+
+// Layered rifle idle (visual scale independent of collision mask).
+rifle_art_scale = 0.26;
+rifle_recoil = 0;
+rifle_aim = 0;
+rifle_face = 1;
+rifle_shoulder_x = x;
+rifle_shoulder_y = y;
+rifle_muzzle_x = x;
+rifle_muzzle_y = y;
+rifle_idle = false;
+
+// Modular idle rig tuning (source pixels unless noted).
+rig_breath = 0;
+rig_breath_amount = 1.0;
+rig_breath_period = 2.0;
+
+// Modular locomotion phase (degrees).
+rig_run_phase = 0;
+rig_running = false;
+
+// Smoothed locomotion parameters.
+rig_gait_blend = 0;
+rig_gait_dir = 1;
+
+// Visual damage feedback and crouch pose.
+rig_crouch_drop = 64;
+rig_hit_duration = 14;
+rig_hit_timer = 0;
+rig_previous_health = player_health;
+
+weapon_mode = 0; // 0 rifle, 1 blade
+melee_duration = 14;
+melee_face = 1;
+melee_hit_done = false;
+
+// Energy blade swipe artwork (visual only).
+melee_swipe_scale = 0.25;
+melee_swipe_offset_x = 0;
+melee_swipe_offset_y = 0;
+
+// Swipe rotation
+melee_swipe_rotation = 0;
+
+// Additional rotation throughout the attack
+melee_swipe_start_angle = 95;
+melee_swipe_end_angle = 30;
+
+// Animation frame range (zero-indexed)
+melee_swipe_start_frame = 0;
+melee_swipe_end_frame = 7;
+
+// Offset relative to the rotating pivot
+melee_swipe_origin_x = 20;
+melee_swipe_origin_y = 0;
+
+// Follow the blade's rotation
+melee_swipe_follow_blade = true;
+
+melee_swipe_flip_x = -1;
+melee_swipe_flip_y = 1;

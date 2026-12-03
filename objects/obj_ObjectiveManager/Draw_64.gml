@@ -1,6 +1,8 @@
 
 /// obj_ObjectiveManager - Draw GUI Event
 
+var objective_offset_y = 40;
+
 draw_set_font(-1);
 draw_set_halign(fa_left);
 draw_set_valign(fa_top);
@@ -10,26 +12,24 @@ draw_set_alpha(0.75);
 draw_set_color(make_color_rgb(12, 22, 32));
 
 draw_rectangle(
-    20, 80,
-    350, 145,
+    20, 80 + objective_offset_y,
+    350, 145 + objective_offset_y,
     false
 );
 
-// Reset opacity
 draw_set_alpha(1);
 
 // Objective heading
 draw_set_color(c_aqua);
-draw_text(32, 91, "OBJECTIVE");
+draw_text(32, 91 + objective_offset_y, "OBJECTIVE");
 
 // Current objective
 draw_set_color(c_white);
-draw_text(32, 114, objective_text);
+draw_text(32, 114 + objective_offset_y, objective_text);
 
 // Reset drawing settings
 draw_set_color(c_white);
 draw_set_alpha(1);
-
 
 /// TUTORIAL COMPLETE SCREEN
 

@@ -62,6 +62,10 @@ draw_rectangle(
     true
 );
 
+if (dialogue_speaker == "Recon") {
+    draw_sprite_stretched(spr_Recon_Idle, 0, portrait_x + 3, portrait_y + 3, portrait_size - 6, portrait_size - 6);
+}
+
 // Font settings
 draw_set_font(fnt_menu);
 draw_set_halign(fa_left);

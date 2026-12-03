@@ -43,7 +43,7 @@ fuse -= 1;
 if (fuse <= 0) {
     // Spawn the explosion animation where the grenade is
     instance_create_layer(x, y, layer, obj_Grenade_Explosion);
-	audio_play_sound(snd_explosion, 10, false);
+	play_sfx(snd_explosion, 10, false);
 
     // ----- EXPLOSION DAMAGE -----
     // Copy the settings into local variables: the grenade's own variables
@@ -54,6 +54,16 @@ if (fuse <= 0) {
     var _max = blast_damage_max;
     var _min = blast_damage_min;
 
+    with (obj_BreakableCrate) {
+        var _dist = point_distance(_gx, _gy, clamp(_gx,bbox_left,bbox_right), clamp(_gy,bbox_top,bbox_bottom));
+        if (_dist <= _rad) take_damage(ceil(lerp(_max,_min,_dist/_rad)));
+    }
+    with (obj_TrainingTarget) {
+        if (target_active) {
+            var _dist = point_distance(_gx, _gy, clamp(_gx,bbox_left,bbox_right), clamp(_gy,bbox_top,bbox_bottom));
+            if (_dist <= _rad) take_damage(ceil(lerp(_max,_min,_dist/_rad)));
+        }
+    }
     // Hurt the player if they are inside the blast
     with (obj_Player) {
         // Closest point on the player's collision box to the grenade

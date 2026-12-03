@@ -2,6 +2,7 @@
 /// par_ShieldTrooper - Step Event
 
 if (global.game_paused) exit;
+var anim_previous_x = x;
 
 // ========================================
 // DEATH
@@ -74,11 +75,20 @@ if (!shield_broken) {
 
     enemy_move_speed = shielded_speed;
 
-    if (distance_to_player > preferred_distance) {
-        enemy_h_speed =
-            facing_dir * enemy_move_speed;
+    if (object_index == obj_ShieldTrooper_Melee) {
+        // Continue approaching until touching the player
+        if (!place_meeting(x, y, obj_Player)) {
+            enemy_h_speed = facing_dir * enemy_move_speed;
+        } else {
+            enemy_h_speed = 0;
+        }
     } else {
-        enemy_h_speed = 0;
+        // Preserve ranged trooper behaviour
+        if (distance_to_player > preferred_distance) {
+            enemy_h_speed = facing_dir * enemy_move_speed;
+        } else {
+            enemy_h_speed = 0;
+        }
     }
 
 // ========================================
@@ -685,4 +695,52 @@ if (!shield_broken) {
 if (!is_grappling) {
     enemy_gravity();
     enemy_movement();
+}
+
+
+// Melee shield trooper contact damage
+if (object_index == obj_ShieldTrooper_Melee) {
+
+    contact_damage_cooldown = max(0, contact_damage_cooldown - 1);
+
+    var hit_player = instance_place(x, y, obj_Player);
+
+    if (hit_player != noone
+        && contact_damage_cooldown <= 0
+        && hit_player.player_health > 0) {
+
+        hit_player.player_health = max(
+            0, hit_player.player_health - contact_damage
+        );
+
+        // 0.5-second damage cooldown
+        contact_damage_cooldown = max(
+            1, ceil(game_get_speed(gamespeed_fps) * 0.5)
+        );
+    }
+}
+
+// Animate after movement and collision resolution.
+if (object_index == obj_ShieldTrooper_Melee) {
+    var next_anim = spr_MeleeTrooper_Idle;
+    var anim_fps = 5;
+    if (!place_meeting(x, y + 1, obj_Platform)) {
+        next_anim = spr_MeleeTrooper_Jump;
+        anim_fps = 10;
+    } else if (abs(x - anim_previous_x) > 0.01) {
+        next_anim = shield_broken ? spr_MeleeTrooper_Run : spr_MeleeTrooper_Walk;
+        anim_fps = shield_broken ? 16 : 8;
+    }
+    if (melee_anim_sprite != next_anim) {
+        melee_anim_sprite = next_anim;
+        melee_anim_frame = 0;
+    } else {
+        melee_anim_frame += anim_fps / max(1, game_get_speed(gamespeed_fps));
+    }
+    var frames = max(1, sprite_get_number(melee_anim_sprite));
+    if (next_anim == spr_MeleeTrooper_Jump) {
+        melee_anim_frame = min(melee_anim_frame, frames - 1);
+    } else {
+        melee_anim_frame = melee_anim_frame mod frames;
+    }
 }

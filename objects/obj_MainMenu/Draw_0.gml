@@ -57,6 +57,10 @@ for (var i = 0; i < button_count; i++) {
     );
 }
 
+if (menu_panel == 1) {
+    draw_set_color(c_black); draw_set_alpha(0.85); draw_rectangle(0,0,room_width,room_height,false);
+    audio_ui_draw(room_width,room_height); exit;
+}
 // Temporary screens for unfinished menu items
 if (menu_panel != 0) {
 

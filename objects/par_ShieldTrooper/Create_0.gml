@@ -155,3 +155,25 @@ melee_lunge_active_distance = melee_jump_distance;
 melee_lunge_windup_short = 12;
 melee_lunge_windup_medium = 18;
 melee_lunge_windup_long = 24;
+
+// Melee contact damage (one hit per second per trooper).
+contact_damage = 35;
+contact_damage_cooldown = 0;
+
+// Visual animation only; original sprite remains the collision mask.
+melee_anim_sprite = spr_MeleeTrooper_Idle;
+melee_anim_frame = 0;
+melee_visual_height = 110;
+melee_shield_visual_height = 90;
+
+// Match the original rectangular mask to the new artwork dimensions.
+melee_hitbox_width = 58;
+melee_debug_hitbox = false;
+if (object_index == obj_ShieldTrooper_Melee) {
+    var old_bottom = bbox_bottom;
+    mask_index = spr_ShieldTrooper;
+    image_xscale = melee_hitbox_width / sprite_get_width(mask_index);
+    image_yscale = melee_visual_height / sprite_get_height(mask_index);
+    // Preserve the original foot position when enlarging the mask.
+    y += old_bottom - bbox_bottom;
+}
