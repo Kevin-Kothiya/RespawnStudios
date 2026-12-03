@@ -56,3 +56,4 @@ level_names = [
 ];
 
 level_count = array_length(level_names);
+ audio_selected=0; audio_drag=-1;

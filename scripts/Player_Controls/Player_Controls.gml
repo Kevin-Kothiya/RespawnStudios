@@ -294,9 +294,7 @@ function Skip_Tutorial_Prompt()
 	if (global.skip_hold >= skip_time)
 	{
 		global.skip_hold = 0;
-		global.vos_spawn_pending = true;
-		global.vos_spawn_x = 95;
-		global.vos_spawn_y = 400;
+		global.vos_spawn_pending = false;
 		room_goto(Test_Room);
 	}
 }

@@ -1,79 +1,89 @@
-function player_melee()
-{
-    // Don't attack while paused
-    if (variable_global_exists("game_paused"))
-    {
-        if (global.game_paused) return;
-    }
 
-    // Don't attack during dialogue
-    if (variable_global_exists("dialogue_active"))
-    {
-        if (global.dialogue_active) return;
-    }
+function player_melee() {
+    if (variable_global_exists("game_paused") && global.game_paused) return;
+    if (variable_global_exists("dialogue_active") && global.dialogue_active) return;
 
-    // Update attack cooldown
-    if (melee_cooldown > 0)
-    {
-        melee_cooldown--;
-    }
+    melee_cooldown = max(0, melee_cooldown - 1);
+    melee_attack_timer = max(0, melee_attack_timer - 1);
 
-    // Update animation timer
-    if (melee_attack_timer > 0)
-    {
-        melee_attack_timer--;
-    }
+    // Start melee attack
+    if (weapon_mode == 1 && melee_cooldown <= 0 &&
+        (keyboard_check_pressed(ord("J")) ||
+        mouse_check_button_pressed(mb_left))) {
 
-    // Press J to perform a melee attack
-    if (keyboard_check_pressed(ord("J"))
-        && melee_cooldown <= 0)
-    {
-        // Start cooldown
         melee_cooldown = melee_cooldown_max;
+        melee_attack_timer = melee_duration;
+        melee_face = rifle_face;
+        melee_hit_done = false;
+    }
 
-        // Reserve time for a future attack animation
-        melee_attack_timer = 10;
+    // Apply damage during the attack
+    if (melee_attack_timer > 0 &&
+        !melee_hit_done &&
+        melee_attack_timer <= melee_duration - 5) {
 
-        // Calculate attack area
-        var attack_left;
-        var attack_right;
+        melee_hit_done = true;
 
-        if (facing_dir >= 0)
-        {
-            // Attack to the right
-            attack_left = bbox_right;
-            attack_right = bbox_right + melee_range;
-        }
-        else
-        {
-            // Attack to the left
-            attack_left = bbox_left - melee_range;
-            attack_right = bbox_left;
-        }
+        var edge = melee_face > 0 ? bbox_right : bbox_left;
 
-        var attack_top = bbox_top + 6;
-        var attack_bottom = bbox_bottom - 6;
+        var x1 = min(edge, edge + melee_face * melee_range);
+        var x2 = max(edge, edge + melee_face * melee_range);
+        var y1 = bbox_top + 6;
+        var y2 = bbox_bottom - 6;
 
-        // Find an enemy within melee range
+        // Check for regular enemies
         var target = collision_rectangle(
-            attack_left,
-            attack_top,
-            attack_right,
-            attack_bottom,
-            par_Enemy,
-            false,
-            true
+            x1, y1, x2, y2,
+            par_Enemy, false, true
         );
 
-        // Damage the enemy
-		if (target != noone)
-		{
-		    // Use the same damage system as bullets
-		    target.take_damage(melee_damage);
-		}
-		else
-		{
-		    show_debug_message("Melee attack missed!");
-		}
+        // Check for shield troopers
+        if (target == noone) {
+            target = collision_rectangle(
+                x1, y1, x2, y2,
+                par_ShieldTrooper, false, true
+            );
+        }
+
+        // Apply damage
+        if (target != noone) {
+
+            if (variable_instance_exists(target, "shield_broken")) {
+
+                var from_front =
+                    (x - target.x) * target.facing_dir > 0;
+
+                var has_shield =
+                    !target.shield_broken &&
+                    instance_exists(target.shield_instance);
+
+                if (has_shield && from_front) {
+
+                    // Damage the shield instead
+                    var shield = target.shield_instance;
+
+                    shield.shield_health = max(
+                        0, shield.shield_health - melee_damage
+                    );
+
+                    if (shield.shield_health <= 0) {
+                        target.shield_broken = true;
+                        target.shield_instance = noone;
+
+                        with (shield) {
+                            instance_destroy();
+                        }
+                    }
+
+                } else {
+                    // Rear attack or broken shield
+                    target.take_damage(melee_damage);
+                }
+
+            } else {
+                // Regular enemy damage
+                target.take_damage(melee_damage);
+            }
+        }
     }
 }

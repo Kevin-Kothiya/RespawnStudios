@@ -4,8 +4,8 @@
 // Inherit interaction functionality
 event_inherited();
 
-image_xscale = 0.50;
-image_yscale = 0.50;
+image_xscale = 0.65;
+image_yscale = 0.65;
 
 interaction_label = "Talk to Radar";
 
@@ -143,10 +143,14 @@ on_interact = function()
     // Start the selected dialogue
     if (array_length(dialogue_lines) > 0)
     {
-        with (obj_DialogueManager)
-        {
-            start_dialogue("Radar", dialogue_lines);
+        if (!is_interacting) {
+            is_interacting = true;
+            sprite_index = spr_Radar_Interact;
+            image_index = 0;
+            image_speed = 1;
         }
+
+        obj_DialogueManager.start_dialogue("Radar", dialogue_lines, id);
     }
 
     // Only these conversations advance objectives
@@ -160,3 +164,12 @@ on_interact = function()
         }
     }
 };
+
+// Radar animation setup
+sprite_index = spr_Radar_Idle;
+image_index = 0;
+image_speed = 1;
+
+is_interacting = false;
+// Keep the original collision bounds regardless of animation.
+mask_index = spr_Radar;

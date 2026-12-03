@@ -58,7 +58,7 @@ turret_die = function()
     }
 
     instance_create_depth(_ex, _ey, depth - 10, obj_Turret_Explosion);
-    audio_play_sound(snd_explosion, 10, false);
+    play_sfx(snd_explosion, 10, false);
 
     if (_base != noone) with (_base) instance_destroy();
     instance_destroy();

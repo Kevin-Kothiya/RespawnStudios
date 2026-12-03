@@ -1,4 +1,10 @@
 /// @description Player functions
+// Detect damage from any source, including environmental hazards.
+if (!(variable_global_exists("game_paused") && global.game_paused)) {
+    rig_hit_timer = max(0, rig_hit_timer - 1);
+    if (player_health < rig_previous_health) rig_hit_timer = rig_hit_duration;
+    rig_previous_health = player_health;
+}
 // Death check. This is first so it runs even when later code exits early.
 player_death();
 if (player_health <= 0) exit;

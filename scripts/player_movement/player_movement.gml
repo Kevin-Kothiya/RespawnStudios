@@ -161,6 +161,8 @@ function player_movement()
     }
 
     // Apply horizontal movement speed
+    var _wire = instance_place(x, y, obj_BarbedWire);
+    if (_wire != noone) move_speed *= _wire.slow_factor;
     h_speed = move_dir * move_speed;
 
 

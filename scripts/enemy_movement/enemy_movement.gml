@@ -3,7 +3,24 @@ function enemy_ai(){
     if (enemy_jump_cooldown > 0) enemy_jump_cooldown--;
     if (fire_timer > 0) fire_timer--;
 
-    if (!instance_exists(obj_Player)) { enemy_h_speed = 0; return; }
+	if (!instance_exists(obj_Player))
+	{
+	    enemy_h_speed = 0;
+
+	    if (enemy_rig_enabled)
+	    {
+	        enemy_has_target = false;
+	        enemy_aim_target = 0;
+
+	        enemy_aim = lerp(
+	            enemy_aim,
+	            0,
+	            enemy_aim_speed
+	        );
+	    }
+
+	    return;
+	}
 
     // Centers and distance
     var cx = (bbox_left + bbox_right) / 2;
@@ -17,14 +34,105 @@ function enemy_ai(){
     var sees = enemy_can_see_player(px, py, dist);
     var dir  = 0;
 
-    // Shoot whenever the player is visible
-    if (sees) {
-        enemy_aim_dir = point_direction(cx, cy, px, py);
-        if (fire_timer <= 0) {
-            enemy_shoot(cx, cy, px, py);
-            fire_timer = fire_rate;
-        }
-    }
+
+	// ========================================
+	// MODULAR AIMING AND SHOOTING
+	// ========================================
+
+	if (enemy_rig_enabled)
+	{
+	    enemy_has_target = sees || object_index == obj_EnemyHeavy || object_index == obj_Enemy || object_index == obj_Enemy_1;
+
+	    if (enemy_has_target)
+	    {
+	        // Face Vector
+	        if (abs(px - cx) > 2)
+	        {
+	            enemy_face = sign(px - cx);
+	        }
+
+	        // Calculate rifle shoulder position
+	        var sx = cx
+	            + enemy_face * enemy_shoulder_offset_x;
+
+	        var sy = bbox_bottom
+	            + enemy_shoulder_offset_y;
+
+	        // Calculate local aiming angle
+	        var local_dx = (px - sx) * enemy_face;
+	        var local_dy = py - sy;
+
+	        var target_angle = point_direction(
+	            0, 0,
+	            local_dx,
+	            local_dy
+	        );
+
+            // Offset barrel axis from the shoulder pivot.
+            if (object_index == obj_EnemyHeavy || object_index == obj_Enemy || object_index == obj_Enemy_1)
+            {
+                var target_dist = max(1, point_distance(0, 0, local_dx, local_dy));
+                target_angle += darcsin(clamp(enemy_muzzle_offset_y / target_dist, -1, 1));
+            }
+
+	        enemy_aim_target = clamp(
+	            angle_difference(target_angle, 0),
+	            -enemy_aim_max_angle,
+	            enemy_aim_max_angle
+	        );
+	    }
+	    else
+	    {
+	        // Return rifle to resting position
+	        enemy_aim_target = 0;
+	    }
+
+	    // Smooth aiming
+	    enemy_aim = lerp(
+	        enemy_aim,
+	        enemy_aim_target,
+	        enemy_aim_speed
+	    );
+
+	    // Convert local aim into world direction
+	    enemy_aim_dir = (enemy_face == 1)
+	        ? enemy_aim
+	        : 180 - enemy_aim;
+
+	    // Check actual rifle alignment from the muzzle
+	    var muzzle = enemy_get_muzzle();
+
+	    var target_dir = point_direction(
+	        muzzle.x, muzzle.y, px, py
+	    );
+
+	    var aim_ready = abs(
+	        angle_difference(enemy_aim_dir, target_dir)
+	    ) <= enemy_aim_tolerance;
+
+	    // Shoot only when visible and properly aligned
+	    if (sees && aim_ready && fire_timer <= 0
+            && collision_line(muzzle.x, muzzle.y, px, py, obj_Platform, false, true) == noone)
+	    {
+	        enemy_shoot(cx, cy, px, py);
+	        fire_timer = fire_rate;
+	    }
+	}
+	else
+	{
+	    // Preserve original shooting for other enemies
+	    if (sees)
+	    {
+	        enemy_aim_dir = point_direction(cx, cy, px, py);
+
+	        if (fire_timer <= 0)
+	        {
+	            enemy_shoot(cx, cy, px, py);
+	            fire_timer = fire_rate;
+	        }
+	    }
+	}
+
 
     if (grounded) {
         if (sees) {
@@ -132,24 +240,115 @@ function enemy_can_see_player(px, py, dist){
     return collision_line(eye_x, eye_y, px, py, obj_Platform, false, true) == noone;
 }
 
-/// Fires one bullet from the enemy's center toward the player, at any angle
-function enemy_shoot(cx, cy, px, py){
-    var aim = point_direction(cx, cy, px, py);
-    var dx  = lengthdir_x(1, aim);
-    var dy  = lengthdir_y(1, aim);
 
-    // Spawn just outside the enemy's box so the bullet doesn't hit its own shooter
-    var half_w = (bbox_right - bbox_left) / 2;
-    var half_h = (bbox_bottom - bbox_top) / 2;
-    var dist_x = (abs(dx) > 0.0001) ? half_w / abs(dx) : 99999;
-    var dist_y = (abs(dy) > 0.0001) ? half_h / abs(dy) : 99999;
-    var spawn_dist = min(dist_x, dist_y) + 25 + 6;   // 25 = half the bullet's width
+// ========================================
+// GET MODULAR RIFLE MUZZLE POSITION
+// ========================================
 
-    var b = instance_create_layer(cx + dx * spawn_dist, cy + dy * spawn_dist, layer, obj_Enemy_Bullet);
-    b.direction   = aim;
+function enemy_get_muzzle()
+{
+    var f = enemy_face;
+    var a = enemy_aim;
+
+    // Enemy centre
+    var cx = (bbox_left + bbox_right) * 0.5;
+
+    // Shoulder attachment
+    var sx = cx + f * enemy_shoulder_offset_x;
+    var sy = bbox_bottom + enemy_shoulder_offset_y;
+
+    // Apply recoil
+    sx -= f * lengthdir_x(enemy_recoil, a);
+    sy -= lengthdir_y(enemy_recoil, a);
+
+    // Rotate muzzle offset around shoulder
+    var mx = sx + f * (
+        lengthdir_x(enemy_muzzle_offset_x, a)
+        + lengthdir_x(enemy_muzzle_offset_y, a - 90)
+    );
+
+    var my = sy
+        + lengthdir_y(enemy_muzzle_offset_x, a)
+        + lengthdir_y(enemy_muzzle_offset_y, a - 90);
+
+    // Convert to world direction
+    var dir = (f == 1) ? a : 180 - a;
+
+    return {
+        x: mx,
+        y: my,
+        direction: dir
+    };
+}
+
+
+// ========================================
+// ENEMY SHOOTING
+// ========================================
+
+function enemy_shoot(cx, cy, px, py)
+{
+    var spawn_x;
+    var spawn_y;
+    var aim;
+
+    if (enemy_rig_enabled)
+    {
+        // Get the actual rifle muzzle
+        var muzzle = enemy_get_muzzle();
+
+        aim = muzzle.direction;
+
+        // Spawn slightly beyond the barrel
+        spawn_x = muzzle.x + lengthdir_x(6, aim);
+        spawn_y = muzzle.y + lengthdir_y(6, aim);
+    }
+    else
+    {
+        // Original shooting behaviour
+        aim = point_direction(cx, cy, px, py);
+
+        var dx = lengthdir_x(1, aim);
+        var dy = lengthdir_y(1, aim);
+
+        var half_w = (bbox_right - bbox_left) / 2;
+        var half_h = (bbox_bottom - bbox_top) / 2;
+
+        var dist_x = (abs(dx) > 0.0001)
+            ? half_w / abs(dx)
+            : 99999;
+
+        var dist_y = (abs(dy) > 0.0001)
+            ? half_h / abs(dy)
+            : 99999;
+
+        var spawn_dist = min(dist_x, dist_y) + 25 + 6;
+
+        spawn_x = cx + dx * spawn_dist;
+        spawn_y = cy + dy * spawn_dist;
+    }
+
+    // Create bullet
+    var b = instance_create_layer(
+        spawn_x,
+        spawn_y,
+        layer,
+        obj_Enemy_Bullet
+    );
+
+    b.direction = aim;
     b.image_angle = aim;
-    b.speed       = bullet_speed;
-	play_laser(0.35);
+    b.speed = bullet_speed;
+    if (object_index == obj_EnemyHeavy || object_index == obj_Enemy || object_index == obj_Enemy_1) b.bullet_damage = enemy_damage;
+
+    // Trigger rifle recoil
+    if (enemy_rig_enabled)
+    {
+        enemy_recoil = enemy_recoil_strength;
+    }
+
+    // Original shooting sound
+    play_laser(0.35);
 }
 
 /// Returns true if a jump in direction d can land on a platform.

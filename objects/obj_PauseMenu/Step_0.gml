@@ -5,33 +5,61 @@ var gh = display_get_gui_height();
 var mx = device_mouse_x_to_gui(0);
 var my = device_mouse_y_to_gui(0);
 
+if (global.game_paused && audio_panel) {
+    if (audio_ui_step(gw,gh,mx,my)) { audio_panel=false; play_click(); }
+    exit;
+}
+if (global.game_paused && controls_panel) {
+    var ck = min(1, (gw-32)/1000, (gh-32)/640);
+    var bx = gw*0.5+350*ck, by = gh*0.5+260*ck;
+    if (keyboard_check_pressed(vk_escape) || keyboard_check_pressed(vk_enter) ||
+        (mouse_check_button_pressed(mb_left) && point_in_rectangle(mx,my,bx,by,bx+120*ck,by+40*ck))) {
+        controls_panel = false; play_click();
+    }
+    exit;
+}
+var inv_was_open = inventory_panel;
+if (global.game_paused && inventory_panel) {
+    if (keyboard_check_pressed(vk_escape) || keyboard_check_pressed(ord("I")) || keyboard_check_pressed(vk_enter)) {
+        inventory_panel = false;
+        if (inventory_direct) global.game_paused = false;
+        inventory_direct = false;
+        play_click();
+    }
+} else if (keyboard_check_pressed(ord("I"))) {
+    inventory_direct = !global.game_paused;
+    global.game_paused = true;
+    inventory_panel = true;
+    play_click();
+}
 // Gear icon position in GUI coordinates.
 var gear_x = gw - 55;
 var gear_y = 55;
 var over_gear = point_distance(mx, my, gear_x, gear_y) <= 30;
 
 // ESC or clicking the gear toggles the pause menu.
-if (keyboard_check_pressed(vk_escape)
-    || (mouse_check_button_pressed(mb_left) && over_gear))
+if (!inv_was_open && !inventory_panel && !keyboard_check_pressed(ord("I")) && !keyboard_check_pressed(vk_enter) && (keyboard_check_pressed(vk_escape)
+    || (mouse_check_button_pressed(mb_left) && over_gear)))
 {
     global.game_paused = !global.game_paused;
     pause_selected = 0;
 	play_click();
 }
 
-if (global.game_paused)
+if (global.game_paused && !inventory_panel && !inv_was_open)
 {
-    var start_y = gh * 0.5 - 35;
+    var pk = min(1, (gw-32)/520, (gh-32)/650);
+    var start_y = gh * 0.5 - 190*pk;
     var hovered = -1;
 
     // Determine which button is under the mouse.
     for (var i = 0; i < array_length(pause_labels); i++)
     {
-        var bx = gw * 0.5 - pause_btn_w * 0.5;
-        var by = start_y + i * (pause_btn_h + pause_btn_gap);
+        var bx = gw * 0.5 - pause_btn_w * pk * 0.5;
+        var by = start_y + i * (pause_btn_h + pause_btn_gap)*pk;
 
-        if (mx >= bx && mx <= bx + pause_btn_w
-            && my >= by && my <= by + pause_btn_h)
+        if (mx >= bx && mx <= bx + pause_btn_w*pk
+            && my >= by && my <= by + pause_btn_h*pk)
         {
             hovered = i;
             break;
@@ -92,7 +120,29 @@ if (global.game_paused)
                 save_msg_timer = 120;
                 break;
 
-            case 2: // MAIN MENU
+            case 2: // OPTIONS
+                audio_panel=true; audio_selected=0; audio_drag=-1;
+                break;
+
+            case 3: // INVENTORY
+                inventory_panel = true;
+                inventory_direct = false;
+                break;
+            case 4: // CONTROLS
+                controls_panel = true;
+                break;
+            case 5: // RESTART LEVEL
+                global.game_paused = false;
+                if (pause_world_frozen) { instance_activate_all(); pause_world_frozen = false; }
+                global.load_pending = false;
+                if (global.level_start_room == room) {
+                    global.vos_spawn_pending = true;
+                    global.vos_spawn_x = global.level_start_x;
+                    global.vos_spawn_y = global.level_start_y;
+                }
+                room_restart();
+                exit;
+            case 6: // MAIN MENU
                 global.game_paused = false;
                 if (pause_world_frozen)
                 {
@@ -102,7 +152,7 @@ if (global.game_paused)
                 room_goto(Main_Menu);
                 exit;
 
-            case 3: // QUIT GAME
+            case 7: // QUIT GAME
                 game_end();
                 exit;
         }
@@ -128,6 +178,9 @@ if (global.game_paused && !pause_world_frozen)
     if (instance_exists(obj_Player))
     {
         pause_player_health = obj_Player.player_health;
+        var p = instance_find(obj_Player,0);
+        inv_hp = p.player_health; inv_gears = p.player_gears;
+        pause_stats = ["Health: " + string(p.player_health) + " / 100", "Gears: " + string(p.player_gears), "Armor: Unequipped", "Weapon: " + (p.weapon_mode == 0 ? "Rifle" : "Energy blade"), "Rifle damage: " + string(p.player_dps), "Melee damage: " + string(p.melee_damage), "Walk speed: " + string(p.walk_speed), "Sprint speed: " + string(p.sprint_speed), "Crouch speed: " + string(p.crouch_speed)];
     }
     // Capture the LAST fully rendered gameplay frame BEFORE freezing.
     // This surface is drawn by Draw GUI while gameplay is deactivated.
